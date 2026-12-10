@@ -77,6 +77,7 @@ export function createNodeRuntime(): NodeRuntime {
 		TRUST_PROXY: optional("TRUST_PROXY"),
 		INBOUND_WEBHOOK_SECRET: optional("INBOUND_WEBHOOK_SECRET"),
 		BACKUP_RECOVERY_SECRET: optional("BACKUP_RECOVERY_SECRET"),
+		LICENSE_PLAN: optional("LICENSE_PLAN"),
 		// Resend provider settings (src/lib/email/outbound-provider.ts, resend-api.ts): the key fallback and a
 		// Resend-compatible API, read from env on Workers and passed through here for the Node runtime.
 		RESEND_BASE_URL: optional("RESEND_BASE_URL"),

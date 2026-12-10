@@ -25,6 +25,8 @@ RUN npm prune --omit=dev --ignore-scripts \
 
 FROM base AS runtime
 ENV NODE_ENV=production DATA_DIR=/data PORT=3000 SMTP_INBOUND_PORT=25
+# This installation is on the Team plan without a license key; override in .env.docker.
+ENV LICENSE_PLAN=team
 COPY --chown=node:node --from=prod-deps /app/node_modules ./node_modules
 COPY --chown=node:node --from=build /app/.next-node ./.next-node
 COPY --chown=node:node --from=build /app/dist ./dist

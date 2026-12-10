@@ -23,6 +23,7 @@ const forwarded = {
 	APNS_TEAM_ID: "team",
 	APNS_PRIVATE_KEY: "pem",
 	APNS_RELAY_URL: "https://relay.example.com",
+	LICENSE_PLAN: "team",
 };
 
 test("the Node runtime env carries the documented variables, including the signed-header hardening flag", (t) => {

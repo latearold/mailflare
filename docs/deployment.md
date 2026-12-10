@@ -92,6 +92,10 @@ Deploying and migrating are separate steps.
 
 Apply all migrations, then activate a Pro or Team key under **Admin → Licenses**. Mailflare sends the key to Paymug and stores only a one-way hash and the activation state.
 
+## License plan
+
+`LICENSE_PLAN=pro` or `LICENSE_PLAN=team` keeps an installation on that plan without a license key, with every capability of the plan and unlimited account seats. Set it as a Worker variable, or for Docker in `.env.docker` (the image defaults to `team`). The first request after the migrations stores it like an activation, so **Admin → Licenses** lists it as active. While it is set, activating, validating and deactivating a key is refused. Unset it to manage a license again: the plan it stored stays until you deactivate it under **Admin → Licenses**.
+
 ## Related
 
 - [Troubleshooting](troubleshooting.md)

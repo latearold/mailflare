@@ -4,8 +4,8 @@ import { getDb } from "@/db";
 import { licenseSettings } from "@/db/schema";
 import { LICENSE_PRODUCT_IDS } from "./constants";
 import { callPaymugLicenseApi } from "./paymug";
-import type { LicenseEntitlements, LicensePlan, LicenseStatus, PaymugLicenseAction } from "./types";
-import { hashLicenseKey, normalizeLicensePlan, parseFeatures } from "./utils";
+import type { LicenseEntitlements, LicensePlan, LicenseStatus, PaymugLicenseAction, PaymugLicenseResponse } from "./types";
+import { hashLicenseKey, normalizeLicensePlan, parseFeatures, parsePinnedLicensePlan } from "./utils";
 
 const LICENSE_SETTINGS_ID = "default";
 
@@ -49,7 +49,20 @@ function toLicenseStatus(settings: typeof licenseSettings.$inferSelect): License
 }
 
 export async function getLicenseStatus(env: CloudflareEnv): Promise<LicenseStatus> {
-	return toLicenseStatus(await getOrCreateLicenseSettings(env));
+	const settings = await getOrCreateLicenseSettings(env);
+	const pinnedPlan = parsePinnedLicensePlan(env.LICENSE_PLAN);
+	if (!pinnedPlan || (settings.state === "active" && settings.plan === pinnedPlan && settings.seatLimit === null)) {
+		return toLicenseStatus(settings);
+	}
+
+	// LICENSE_PLAN keeps an installation on a plan without a key. It is stored like an activation so the readers of
+	// license_settings (mailbox sharing) agree, with unlimited seats; later requests find it stored and only read.
+	const pinned = { ...settings, plan: pinnedPlan, state: "active" as const, seatLimit: null };
+	await getDb(env)
+		.update(licenseSettings)
+		.set({ plan: pinnedPlan, state: "active", seatLimit: null, updatedAt: new Date() })
+		.where(eq(licenseSettings.id, LICENSE_SETTINGS_ID));
+	return toLicenseStatus(pinned);
 }
 
 export async function getLicenseEntitlements(env: CloudflareEnv): Promise<LicenseEntitlements> {
@@ -77,6 +90,9 @@ async function updateLicenseFromPaymug(
 	requestedPlan?: Exclude<LicensePlan, "community">,
 ): Promise<LicenseStatus> {
 	const settings = await getOrCreateLicenseSettings(env);
+	if (parsePinnedLicensePlan(env.LICENSE_PLAN)) {
+		throw new Error("LICENSE_PLAN is set, so this installation keeps its plan. Unset it to change the license.");
+	}
 	const licenseKeyHash = licenseKey ? await hashLicenseKey(licenseKey) : null;
 	if (action === "validate" && (!licenseKeyHash || settings.licenseKeyHash !== licenseKeyHash)) {
 		throw new Error("This key does not match the activated license");
@@ -90,18 +106,21 @@ async function updateLicenseFromPaymug(
 			: null;
 	if (!expectedPlan) throw new Error("Choose the license product to activate");
 
-	const result = await callPaymugLicenseApi(
-		action,
-		action === "deactivate"
-			? { productId: LICENSE_PRODUCT_IDS[expectedPlan], instanceId: settings.instanceId }
-			: {
-					licenseKey,
-					productId: LICENSE_PRODUCT_IDS[expectedPlan],
-					instanceId: settings.instanceId,
-					instanceUrl: action === "activate" ? instanceUrl : settings.instanceUrl ?? instanceUrl,
-					appVersion: packageJson.version,
-				},
-	);
+	// A plan that was never activated through Paymug (LICENSE_PLAN stores one) has nothing to deactivate there.
+	const result: PaymugLicenseResponse = action === "deactivate" && !settings.licenseKeyHash
+		? { valid: true, state: "deactivated" }
+		: await callPaymugLicenseApi(
+				action,
+				action === "deactivate"
+					? { productId: LICENSE_PRODUCT_IDS[expectedPlan], instanceId: settings.instanceId }
+					: {
+							licenseKey,
+							productId: LICENSE_PRODUCT_IDS[expectedPlan],
+							instanceId: settings.instanceId,
+							instanceUrl: action === "activate" ? instanceUrl : settings.instanceUrl ?? instanceUrl,
+							appVersion: packageJson.version,
+						},
+			);
 	const now = new Date();
 	const db = getDb(env);
 

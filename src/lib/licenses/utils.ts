@@ -49,3 +49,9 @@ export function normalizeLicensePlan(productId: string | undefined, plan: string
 	const normalized = plan?.trim().toLowerCase();
 	return normalized === "pro" || normalized === "team" ? normalized : null;
 }
+
+/** The plan a `LICENSE_PLAN` setting names ("pro" or "team"), or undefined when it is unset or something else. */
+export function parsePinnedLicensePlan(value: string | undefined): Exclude<LicensePlan, "community"> | undefined {
+	const normalized = value?.trim().toLowerCase();
+	return normalized === "pro" || normalized === "team" ? normalized : undefined;
+}
