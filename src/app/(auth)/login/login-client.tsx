@@ -260,15 +260,12 @@ export function LoginClient({ adding = false }: { adding?: boolean }) {
     );
   }
 
+  // Plain sign-in carries no tagline: the public page says nothing about what this installation is.
   return (
     <AuthShell
       icon={Mail}
       title={adding ? t("auth.addAnother") : t("auth.signIn")}
-      description={
-        adding
-          ? t("auth.addDescription")
-          : t("auth.signInDescription")
-      }
+      description={adding ? t("auth.addDescription") : undefined}
     >
       <form method="post" onSubmit={onSubmit} className="space-y-5">
         <div className="space-y-2">

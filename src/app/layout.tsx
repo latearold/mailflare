@@ -32,8 +32,8 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
 	const { appName } = await getHomeBranding();
 	return {
+		// No description on purpose: the public sign-in page does not say what this installation is.
 		title: appName,
-		description: "Multi-tenant email on Cloudflare",
 		icons: { icon: "/api/branding/icon", apple: "/apple-touch-icon.png" },
 		appleWebApp: {
 			capable: true,

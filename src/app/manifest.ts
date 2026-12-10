@@ -4,7 +4,6 @@ export default function manifest(): MetadataRoute.Manifest {
 	return {
 		name: "MailSh",
 		short_name: "MailSh",
-		description: "Email, anywhere.",
 		id: "/",
 		scope: "/",
 		start_url: "/inbox",
