@@ -63,8 +63,6 @@ export function getHomeActions(isLoggedIn: boolean): HomeAction[] {
 		return [{ href: "/inbox", labelKey: "home.dashboard", variant: "default" }];
 	}
 
-	return [
-		{ href: "/login", labelKey: "home.logIn", variant: "outline" },
-		{ href: "/setup", labelKey: "home.createAccount", variant: "default" },
-	];
+	// No sign-up: accounts come from the administrator, and /login reaches the first-run setup of a new installation.
+	return [{ href: "/login", labelKey: "home.logIn", variant: "outline" }];
 }
