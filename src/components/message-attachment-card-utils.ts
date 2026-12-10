@@ -23,7 +23,7 @@ export function getAttachmentVisual(
 	if (previewKind === "image") {
 		return {
 			icon: Image,
-			iconClassName: "bg-blue-50 text-blue-700",
+			iconClassName: "bg-royal-50 text-royal-700",
 			labelKey: "attachment.image",
 			thumbnail: "image",
 		};

@@ -42,13 +42,13 @@ test("the shared-files notice is a download card, not a Mailflare-branded list",
 	assert.doesNotMatch(notice.html, /Mailflare|<ul|<li|<script|<style/i);
 });
 
-test("the card uses the Mailflare design tokens as inline hex, not per-type colours or a near-black button", () => {
+test("the card uses the MailSh design tokens as inline hex, not per-type colours or a near-black button", () => {
 	const { html } = sharedFileNotice(files, 30);
 	// Primary button fill (primary), neutral borders (line), accent badge (accent-tint, accent-selected, accent-strong).
-	assert.match(html, /background:#2563eb;color:#ffffff/);
+	assert.match(html, /background:#c2410c;color:#ffffff/);
 	assert.match(html, /border:1px solid #e5e5e5/);
-	assert.match(html, /bgcolor="#eff6ff"/);
-	assert.match(html, /color:#1d4ed8/);
+	assert.match(html, /bgcolor="#fff7ed"/);
+	assert.match(html, /color:#9a3412/);
 	assert.match(html, /border-radius:12px/);
 	assert.match(html, /border-radius:16px/);
 	assert.match(html, /Geist,/);
@@ -62,15 +62,15 @@ test("every file type gets the same neutral badge colour", () => {
 		{ filename: "b.zip", size: 1_000_000, url: "https://x.test/2" },
 		{ filename: "c.xlsx", size: 1_000_000, url: "https://x.test/3" },
 	], 30);
-	assert.equal((html.match(/bgcolor="#eff6ff"/g) ?? []).length, 3);
-	assert.equal((html.match(/color:#1d4ed8/g) ?? []).length, 3);
+	assert.equal((html.match(/bgcolor="#fff7ed"/g) ?? []).length, 3);
+	assert.equal((html.match(/color:#9a3412/g) ?? []).length, 3);
 });
 
 test("the shared-files notice follows the sender's language", () => {
 	const de = JSON.parse(readFileSync(join(root, "public/locales/de.json"), "utf8"));
 	const notice = sharedFileNotice(files, 30, createTranslator("de", de));
 	assert.ok(notice.html.includes(`>${de["attachment.sharedDownload"]}</span>`));
-	assert.doesNotMatch(notice.text, /Mailflare|geteilte Dateien/);
+	assert.doesNotMatch(notice.text, /MailSh|geteilte Dateien/);
 });
 
 test("two files get two separately escaping cards", () => {
@@ -94,7 +94,7 @@ test("the sentence and expiry line appear only when enabled, with the administra
 	assert.match(on.htmlBlock, /Shared with you &lt;b&gt;\(expires in 14 days\)&lt;\/b&gt;/);
 	assert.match(on.html, /Expires in 14 days/);
 	assert.match(on.textBlock("Hi"), /^Hi\n\nShared with you/);
-	assert.match(sharedFileNotice(files, 30, undefined, { enabled: true }).intro, /^Files shared through Mailflare/);
+	assert.match(sharedFileNotice(files, 30, undefined, { enabled: true }).intro, /^Files shared through MailSh/);
 });
 
 test("the links style keeps a plain list and clamps the lifetime", () => {

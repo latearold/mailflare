@@ -18,7 +18,7 @@ export const WEEKDAY_OPTIONS = [
 ] as const;
 
 export const EVENT_COLOR_CLASSES: Record<FolderColor, string> = {
-  "#2563eb": "bg-blue-600 text-white",
+  "#2563eb": "bg-royal-600 text-white",
   "#7c3aed": "bg-violet-600 text-white",
   "#db2777": "bg-pink-600 text-white",
   "#dc2626": "bg-red-600 text-white",
@@ -29,7 +29,7 @@ export const EVENT_COLOR_CLASSES: Record<FolderColor, string> = {
 };
 
 export const PAST_EVENT_COLOR_CLASSES: Record<FolderColor, string> = {
-  "#2563eb": "bg-blue-200 text-blue-900",
+  "#2563eb": "bg-royal-200 text-royal-900",
   "#7c3aed": "bg-violet-200 text-violet-900",
   "#db2777": "bg-pink-200 text-pink-900",
   "#dc2626": "bg-red-200 text-red-900",

@@ -40,12 +40,16 @@ test("manifest keeps the existing any-purpose icons", async () => {
 	assert.deepEqual(anyIcons.map((icon) => icon.src), ["/icon-192.png", "/icon-512.png"]);
 });
 
-test("manifest theme_color matches the light viewport theme colour", async () => {
+// The app opens in the dark theme (DEFAULT_THEME), so an installed one starts dark too.
+test("manifest colours match the dark viewport theme colour", async () => {
 	const manifest = await loadManifest();
 	const layout = readFileSync(join(root, "src/app/layout.tsx"), "utf8");
-	const light = layout.match(/prefers-color-scheme: light\)", color: "(#[0-9a-f]{6})"/i)?.[1];
-	assert.ok(light);
-	assert.equal(manifest.theme_color, light);
+	const dark = layout.match(/prefers-color-scheme: dark\)", color: "(#[0-9a-f]{6})"/i)?.[1];
+	assert.ok(dark);
+	assert.equal(manifest.theme_color, dark);
+	assert.equal(manifest.background_color, dark);
+	assert.equal(manifest.name, "MailSh");
+	assert.equal(manifest.short_name, "MailSh");
 });
 
 // Android masks the icon to a circle of 40% of the width; the artwork must sit inside the 80% safe zone (radius 205 of 512).

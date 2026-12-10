@@ -7,14 +7,44 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── MailSh accent ───────────────────────────────────────────────────────────
+   The screens use the `blue` classes for the accent, so that palette slot holds the orange
+   accent instead: each step keeps the lightness of the blue step it replaces, so text stays as
+   legible as before. `royal` is Tailwind's blue, for the few places that mean blue itself:
+   calendar and folder colours, document icons. Dark mode inverts both below, like every other accent. */
+@theme {
+	--color-royal-50: #eff6ff;
+	--color-royal-100: #dbeafe;
+	--color-royal-200: #bfdbfe;
+	--color-royal-300: #93c5fd;
+	--color-royal-400: #60a5fa;
+	--color-royal-500: #3b82f6;
+	--color-royal-600: #2563eb;
+	--color-royal-700: #1d4ed8;
+	--color-royal-800: #1e40af;
+	--color-royal-900: #1e3a8a;
+	--color-royal-950: #172554;
+}
+
 :root {
 	--color-neutral-500: #6b6b6b;
+	--color-blue-50: #fff7ed;
+	--color-blue-100: #ffedd5;
+	--color-blue-200: #fed7aa;
+	--color-blue-300: #fdba74;
+	--color-blue-400: #f97316;
+	--color-blue-500: #ea580c;
+	--color-blue-600: #c2410c;
+	--color-blue-700: #9a3412;
+	--color-blue-800: #7c2d12;
+	--color-blue-900: #431407;
+	--color-blue-950: #2c0d05;
 	--background: #f6f8fc;
 	--foreground: #202124;
 	--card: #ffffff;
 	--muted: #eef3fb;
 	--border: #dadce0;
-	--primary: #0b57d0;
+	--primary: #c2410c;
 	--primary-foreground: #ffffff;
 }
 
@@ -243,7 +273,7 @@ button {
 	--card: #292a2d;
 	--muted: #303134;
 	--border: #3c4043;
-	--primary: #8ab4f8;
+	--primary: #f97316;
 	--primary-foreground: #202124;
 	--color-white: #292a2d;
 	--color-black: #000;
@@ -302,17 +332,28 @@ button {
 	--color-slate-800: #e8eaed;
 	--color-slate-900: #f1f3f4;
 	--color-slate-950: #ffffff;
-	--color-blue-50: #2c3d57;
-	--color-blue-100: #33486a;
-	--color-blue-200: oklch(42.4% 0.199 265.638);
-	--color-blue-300: oklch(48.8% 0.243 264.376);
-	--color-blue-400: oklch(54.6% 0.245 262.881);
-	--color-blue-500: oklch(62.3% 0.214 259.815);
-	--color-blue-600: oklch(70.7% 0.165 254.624);
-	--color-blue-700: oklch(80.9% 0.105 251.813);
-	--color-blue-800: oklch(88.2% 0.059 254.128);
-	--color-blue-900: oklch(93.2% 0.032 255.585);
-	--color-blue-950: oklch(97% 0.014 254.604);
+	--color-royal-50: #2c3d57;
+	--color-royal-100: #33486a;
+	--color-royal-200: oklch(42.4% 0.199 265.638);
+	--color-royal-300: oklch(48.8% 0.243 264.376);
+	--color-royal-400: oklch(54.6% 0.245 262.881);
+	--color-royal-500: oklch(62.3% 0.214 259.815);
+	--color-royal-600: oklch(70.7% 0.165 254.624);
+	--color-royal-700: oklch(80.9% 0.105 251.813);
+	--color-royal-800: oklch(88.2% 0.059 254.128);
+	--color-royal-900: oklch(93.2% 0.032 255.585);
+	--color-royal-950: oklch(97% 0.014 254.604);
+	--color-blue-50: #523628;
+	--color-blue-100: #5e3e2d;
+	--color-blue-200: #7c2d12;
+	--color-blue-300: #9a3412;
+	--color-blue-400: #c2410c;
+	--color-blue-500: #ea580c;
+	--color-blue-600: #f97316;
+	--color-blue-700: #fdba74;
+	--color-blue-800: #fed7aa;
+	--color-blue-900: #ffedd5;
+	--color-blue-950: #fff7ed;
 	--color-red-50: oklch(25.8% 0.092 26.042);
 	--color-red-100: oklch(39.6% 0.141 25.723);
 	--color-red-200: oklch(44.4% 0.177 26.899);
@@ -495,9 +536,14 @@ button {
 .dark .border-white { border-color: #fff; }
 /* Dark chips with white text (tooltip, compose header): the chip turns light, the text turns dark */
 .dark .bg-neutral-900.text-white, .dark .bg-neutral-800.text-white, .dark .bg-neutral-950.text-white { color: var(--color-neutral-50); }
+/* MailSh: accent-tinted fixed-hex backgrounds (selected rows, mailbox selector) follow the orange in light mode.
+   Before the .dark rules, which have the same specificity and win in dark mode. */
+:root .bg-\[\#eef3fb\], :root .bg-\[\#eaf1fb\], :root .bg-\[\#e6ecf6\] { background-color: #fdf2ea; }
+:root .hover\:bg-\[\#e6ecf6\]:hover { background-color: #fbe6d8; }
 /* Buttons and highlights with white text keep their original saturated background, not the inverted one */
-.dark .bg-blue-600 { background-color: oklch(54.6% 0.245 262.881); }
-.dark .bg-blue-700, .dark .hover\:bg-blue-700:hover { background-color: oklch(48.8% 0.243 264.376); }
+.dark .bg-blue-600 { background-color: #c2410c; }
+.dark .bg-blue-700, .dark .hover\:bg-blue-700:hover { background-color: #9a3412; }
+.dark .bg-royal-600 { background-color: oklch(54.6% 0.245 262.881); }
 .dark .bg-red-600 { background-color: oklch(57.7% 0.245 27.325); }
 .dark .bg-red-700, .dark .hover\:bg-red-700:hover { background-color: oklch(50.5% 0.213 27.518); }
 .dark .bg-green-600 { background-color: oklch(62.7% 0.194 149.214); }

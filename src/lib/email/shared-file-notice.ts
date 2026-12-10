@@ -37,10 +37,10 @@ const CARD = {
 	line: "#e5e5e5", // line (neutral-200)
 	title: "#171717", // fg (neutral-900)
 	meta: "#525252", // fg-secondary (neutral-600)
-	accentTint: "#eff6ff", // accent-tint (blue-50)
-	accentSelected: "#dbeafe", // accent-selected (blue-100)
-	accentStrong: "#1d4ed8", // accent-strong (blue-700)
-	primary: "#2563eb", // primary (blue-600), the app's default Button fill
+	accentTint: "#fff7ed", // accent-tint
+	accentSelected: "#ffedd5", // accent-selected
+	accentStrong: "#9a3412", // accent-strong
+	primary: "#c2410c", // primary, the app's default Button fill
 	onFill: "#ffffff", // on-fill
 };
 

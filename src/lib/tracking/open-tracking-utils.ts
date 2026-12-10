@@ -91,7 +91,8 @@ function detectDevice(userAgent: string): string | null {
 function detectClient(userAgent: string): { client: string | null; proxied: boolean } {
 	if (/GoogleImageProxy|ggpht\.com/i.test(userAgent)) return { client: "Gmail", proxied: true };
 	if (/YahooMailProxy/i.test(userAgent)) return { client: "Yahoo Mail", proxied: true };
-	if (/Mailflare-Remote-Images/i.test(userAgent)) return { client: "Mailflare", proxied: true };
+	// The user agent is a protocol identifier and keeps the upstream name; the label is what the tracking status shows.
+	if (/Mailflare-Remote-Images/i.test(userAgent)) return { client: "MailSh", proxied: true };
 	if (/Outlook-iOS|Outlook-Android|Microsoft Outlook|MSOffice|ms-office|Microsoft Office/i.test(userAgent)) return { client: "Outlook", proxied: false };
 	if (/Thunderbird/i.test(userAgent)) return { client: "Thunderbird", proxied: false };
 	if (/AppleWebKit/i.test(userAgent) && !/Chrome|CriOS|Safari\//i.test(userAgent) && /iPhone|iPad|Macintosh/i.test(userAgent)) {
